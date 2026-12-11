@@ -122,6 +122,18 @@ Then sign in from a terminal with `hermes mcp login careermax` and ask Hermes fo
 | `.mcp.json` | MCP server for the Claude plugin |
 | `plugin.json`, `mcp.json` | ChatGPT plugin package in the Agent Plugins format |
 
+## People and contact data
+
+Referral and outreach searches show the work contact details (name, job title, work email and LinkedIn profile) of people at a company the user picks. A search returns at most 10 people.
+
+- **Where it comes from.** Work email addresses that appear on public web sources, such as company websites, press and professional profiles, compiled by a business contact-data provider CareerMax licenses, plus public company pages.
+- **Legal basis.** Legitimate interests: helping a job seeker contact someone about work at that person's company. Results stay in the account that ran the search and are deleted with that account.
+- **How to be removed.** Email [hey@careermax.ai](mailto:hey@careermax.ai) with the address you want removed. CareerMax deletes it from every account, stops showing it to anyone and blocks messages to it through CareerMax.
+
+### Outreach and opt-outs
+
+CareerMax sends no bulk email, sequences or automated cold email, and scheduled briefs never send anything. Each message is written for one person, shown to the user and sent only after the user approves it, from the user's own CareerMax address so replies go straight to them. Once a person replies, that user can't send them more outreach through CareerMax; the conversation continues as normal replies. A bounce or spam report blocks the address for every CareerMax user. Anyone can stop all CareerMax outreach to their address by emailing [hey@careermax.ai](mailto:hey@careermax.ai).
+
 ## Privacy and support
 
 CareerMax acts only on the account you sign in with. Nothing is submitted or sent without your approval or your Review before submit setting. Read the [privacy policy](https://careermax.ai/privacy) and [terms](https://careermax.ai/terms). For help, email [support@careermax.ai](mailto:support@careermax.ai).
