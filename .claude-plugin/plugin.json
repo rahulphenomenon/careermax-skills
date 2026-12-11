@@ -1,7 +1,7 @@
 {
   "name": "careermax",
-  "version": "1.1.1",
-  "description": "Run your job search from Claude: daily job matches ranked against your resume, applications filled out for you with review before submit, referrals and outreach, interview prep and a Storybank.",
+  "version": "1.3.0",
+  "description": "CareerMax is an AI agent for your job search. Tailored job applications, referrals and interview prep: fresh jobs every day ranked for you, applications filled out with your approval, and every application tracked.",
   "author": {
     "name": "Ramen Labs LLC",
     "email": "support@careermax.ai",
@@ -16,11 +16,17 @@
     "jobs",
     "job applications",
     "apply to jobs",
+    "auto apply",
+    "ai agent",
     "resume",
+    "cover letter",
     "career",
-    "interview prep",
+    "job tracker",
+    "hiring managers",
     "referrals",
     "networking",
+    "interview prep",
+    "storybank",
     "mcp"
   ]
 }
