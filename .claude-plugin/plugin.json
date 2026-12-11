@@ -1,5 +1,6 @@
 {
   "name": "careermax",
+  "displayName": "CareerMax",
   "version": "1.3.0",
   "description": "CareerMax is an AI agent for your job search. Tailored job applications, referrals and interview prep: fresh jobs every day ranked for you, applications filled out with your approval, and every application tracked.",
   "author": {
@@ -8,9 +9,12 @@
     "url": "https://careermax.ai"
   },
   "homepage": "https://careermax.ai/ai-agent",
+  "documentationUrl": "https://careermax.ai/docs/for-ai-agents",
+  "supportUrl": "https://careermax.ai/support",
   "repository": "https://github.com/rahulphenomenon/careermax-skills",
   "license": "MIT",
   "privacyPolicyUrl": "https://careermax.ai/privacy",
+  "termsOfServiceUrl": "https://careermax.ai/terms",
   "keywords": [
     "job search",
     "jobs",
