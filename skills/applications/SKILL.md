@@ -16,7 +16,7 @@ CareerMax fills the employer's form in a cloud browser, which takes a few minute
 - A direct request for something that costs credits ("apply to these", "find someone at Ramp") is the go-ahead; mention the cost in a line. When the user taps Apply in the picker, the card sends their message ("Apply to these 2 jobs: …") with the exact `apply_to_jobs` call in context; make that call as given.
 - `insufficient_credits`: relay the message and the links it gives (upgrade plan, buy credits; ChatGPT results have none, so say they can manage their plan in the CareerMax app). Say nothing was started only when `started` is empty; otherwise name the applications that did start and say the rest need credits.
 - `needs_setup`: fix the missing steps with the get-started skill, then retry. As above, list anything in `started` before saying the rest are waiting on setup.
-- A job skipped as `finish_in_app` needs the user's employer account password; tell them to finish that one in the CareerMax app.
+- A job skipped as `setting_up` works on a second try: wait a minute, then apply to it again. One skipped as `account_sites_off` needs an employer account, and the user turned off the application password in CareerMax settings.
 - Tell the user once how review works for them, from `reviewBeforeSubmit`:
   - On: "You'll review each application before it's sent."
   - Off: "CareerMax will submit routine applications and pause for anything unusual."
