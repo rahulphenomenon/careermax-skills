@@ -1,13 +1,18 @@
 {
   "name": "careermax",
-  "owner": { "name": "Ramen Labs LLC", "email": "support@careermax.ai" },
-  "metadata": { "description": "CareerMax plugins for running your job search from an AI assistant." },
+  "owner": {
+    "name": "Ramen Labs LLC",
+    "email": "support@careermax.ai"
+  },
+  "metadata": {
+    "description": "CareerMax, the AI agent for your job search, as a plugin for Claude and Claude Code."
+  },
   "plugins": [
     {
       "name": "careermax",
       "source": "./",
-      "description": "Daily ranked jobs, one-tap applications with live status, referral and outreach drafts, Storybank and interview prep.",
-      "version": "1.1.1",
+      "description": "AI agent for your job search: tailored job applications, referrals and interview prep, with fresh jobs every day and every application tracked.",
+      "version": "1.3.0",
       "category": "productivity",
       "homepage": "https://careermax.ai/ai-agent"
     }

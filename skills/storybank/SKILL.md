@@ -11,7 +11,7 @@ Say in one line what this is: "I'll suggest a few moments from your work worth t
 
 ## 1. Read before asking
 
-Call `list_interview_stories` and `get_resume`. Note their target roles from `get_account_overview` if needed.
+Call `get_profile` with `sections: ["resume", "stories"]`. Note their target roles from `get_account_overview` if needed.
 
 ## 2. Suggest what to answer next
 
@@ -43,10 +43,10 @@ Name the single biggest gap and the one question that would fix it ("What did re
 
 ## 5. Save
 
-When they approve, call `save_interview_story` with the title, story type, the full story, `situation`, `task`, `action`, `result`, a practice question and up to 5 `relatedQuestions` it answers. Don't save without approval. It shows up in their CareerMax app Storybank.
+When they approve, call `save_profile` with a `story`: the title, story type, the full story, `situation`, `task`, `action`, `result`, a practice question and up to 5 `relatedQuestions` it answers. Don't save without approval. It shows up in their CareerMax app Storybank.
 
 Then offer the next suggested question or stopping. The Storybank keeps what's saved.
 
 ## Which story for this question
 
-When they paste an interview question: call `list_interview_stories`, pick the best story and a backup with one line each on why, and give a 3-line outline of how to tell it for this question. If nothing fits, say so and offer to build one.
+When they paste an interview question: call `get_profile` with `sections: ["stories"]`, pick the best story and a backup with one line each on why, and give a 3-line outline of how to tell it for this question. If nothing fits, say so and offer to build one.

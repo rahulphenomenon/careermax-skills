@@ -2,11 +2,11 @@
   <img src="assets/icon.svg" width="72" height="72" alt="CareerMax">
 </p>
 
-<h1 align="center">CareerMax for AI assistants</h1>
+<h1 align="center">CareerMax: AI agent for your job search</h1>
 
 <p align="center">
-  Run your job search from Claude, ChatGPT, Hermes or any agent that speaks MCP.<br>
-  CareerMax finds jobs, fills out and submits applications, and keeps your applicant inbox. Your assistant ranks the jobs, drafts the messages and helps you prepare.
+  Tailored job applications, referrals and interview prep, in Claude, ChatGPT, Hermes or any agent that speaks MCP.<br>
+  CareerMax finds jobs that fit, fills out the applications, contacts the hiring manager, and helps you get referred. You approve every step.
 </p>
 
 <p align="center">
@@ -21,22 +21,34 @@
 npx skills add rahulphenomenon/careermax-skills
 ```
 
-## What you can do
+## What CareerMax does
+
+- **Find fresh jobs.** New postings every day, pulled directly from company career pages. They're ranked to fit your profile and preferences, with a fit score and a reason for each.
+- **Auto apply.** No more filling out similar questions on every application or creating an account on each employer's site. Choose the jobs you want and CareerMax handles the rest.
+- **Tailored applications.** Each application gets a tailored resume and cover letter. Questions are answered truthfully based on your profile. You can review before you submit, and anything you add or change is remembered for future applications.
+- **Track every application.** An inbox for your job applications and a board to track it all, so you don't lose out on saved jobs or hiring managers to follow up with.
+- **Hiring signals.** Reach out to companies that are showing signs of hiring but haven't posted relevant jobs yet. Be first in line when they start hiring.
+- **Get referred.** Find the right people at companies you want to work at. Get a short, personal note for each. You approve every email before it's sent.
+- **Prepare for interviews.** Personalized prep for each company and help building your Storybank. Practice with audio drills and mock interviews in the CareerMax app.
+- **Free personal website.** A free page on [myresume.page](https://myresume.page) to share with employers, optimized to show up on search engines and AIs.
+
+## Try it
 
 Every workflow has the same shape: your assistant proposes, you decide, CareerMax does it, and your assistant reports back.
 
 | Say | What happens |
 | --- | --- |
-| **"Help me find a job"** | Share your résumé, or describe your experience. Your assistant drafts your whole profile (job preferences, the facts employers ask for, your applicant email and daily outreach), shows it once for your approval, then shows today's best jobs. |
-| **"Run my CareerMax job search brief"** | Today's new jobs, ranked against your real experience with one line on why each fits, plus anything waiting on you. Pick the ones you want. With daily outreach on, it also suggests 3 new companies a day worth reaching out to, with up to 10 people to contact at each. The same brief also comes as two weekday briefs you can schedule (see below). |
-| **"Apply to the first two"** | CareerMax fills each application in a cloud browser while you watch progress. Your assistant drafts answers to any employer questions for you to accept, then reviews the finished application with you before it's sent (when Review before submit is on). |
-| **"Find someone at Acme who could refer me"** | CareerMax finds the right people, you pick who to contact, and your assistant drafts a short email and LinkedIn note for each. When you ask it to send an email, CareerMax sends it from your CareerMax applicant address and replies come to your CareerMax inbox. LinkedIn notes are yours to copy; they are never sent for you. |
+| **"Help me find a job with CareerMax"** | Share your résumé, or describe your experience. Your assistant drafts your whole profile (job preferences, the facts employers ask for, your applicant email and daily outreach), shows it once for your approval, then shows today's best jobs. |
+| **"Show me today's jobs"** | Today's new jobs, ranked against your real experience with a fit score and one line on why each fits, plus anything waiting on you. Pick the ones you want. |
+| **"Apply to the top 3"** | CareerMax fills each application in a cloud browser while you watch progress. Your assistant drafts answers to any employer questions for you to accept, then reviews the finished application with you before it's sent (when Review before submit is on). |
+| **"How are my applications going?"** | One live view of every application: what's in progress, what needs you and what was submitted, plus replies from employers. |
+| **"Find hiring managers at Stripe"** | CareerMax finds the right people, best first, you pick who to contact, and your assistant drafts a short email and LinkedIn note for each. When you ask it to send an email, CareerMax sends it from your CareerMax applicant address and replies come to your CareerMax inbox. LinkedIn notes are yours to copy; they are never sent for you. |
 | **"Build my Storybank"** | A short conversation that turns your past wins into reusable interview stories. |
-| **"Help me prepare for my interview on Thursday"** | A one-screen brief: the company, likely questions and which of your stories to use. |
+| **"Help me prepare for my Stripe interview on Thursday"** | A one-screen brief: the company, likely questions and which of your stories to use. |
 
 You stay in charge. CareerMax only applies to jobs you pick, never submits without your approval unless you turned off **Review before submit** in the app, and never sends a message you haven't approved. Nothing that costs credits runs without your go-ahead: an application costs 1 credit, a contact search 1 (refunded when nobody is found), and each daily outreach company 1 (free when nobody is found). Interview prep, where your assistant researches the company with its own web search, and the Storybank use no credits.
 
-The free CareerMax plan includes a guided first run: setup, a real application and a referral. New jobs every day, applications and referrals after that need a CareerMax plan.
+Each new account gets free credits to try out all features in a guided first run: setup, a real application and a referral. A CareerMax plan adds new jobs every day, more applications and referrals, and higher usage limits.
 
 ## Your briefs every weekday
 
@@ -54,7 +66,7 @@ You need a CareerMax account. If you don't have one, you can create it when you 
 ### Claude
 
 **Claude apps (web, desktop, mobile)**
-1. Open **Customize → Plugins** and add CareerMax. Until the directory listing is live, open **Customize → Connectors**, select **+**, choose **Add custom connector**, name it CareerMax and paste `https://mcp.careermax.ai/mcp`.
+1. Find **CareerMax** in the Claude directory: **Customize → Connectors** for the connector, or **Customize → Plugins** for the plugin with its skills. Until the directory listing is live, open **Customize → Connectors**, select **+**, choose **Add custom connector**, name it CareerMax and paste `https://mcp.careermax.ai/mcp`.
 2. Sign in to CareerMax when asked.
 3. Say **"Help me find a job"**.
 
