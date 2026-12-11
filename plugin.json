@@ -28,7 +28,7 @@
       "interface": {
         "displayName": "CareerMax",
         "shortDescription": "AI agent for your job search",
-        "longDescription": "CareerMax is an AI agent for your job search. Tell ChatGPT what you're looking for, and CareerMax finds jobs that fit, fills out the applications, contacts the hiring manager, and helps you get referred. New jobs every day are ranked to fit your profile, each application gets a tailored resume and cover letter, and one live view tracks every application and employer reply. Build your Storybank and prepare for interviews. Nothing is submitted or sent without your approval or your Review before submit setting.",
+        "longDescription": "CareerMax is an AI agent for your job search. Tell ChatGPT what you're looking for, and CareerMax finds jobs that fit, fills out the applications, contacts the hiring manager, and helps you get referred. New jobs every day are ranked to fit your profile, each application gets a tailored resume and cover letter, and one live view tracks every application and employer reply. Set up a morning and evening brief to make it part of your routine. Build your Storybank and prepare for interviews. Nothing is submitted or sent without your approval or your Review before submit setting.",
         "developerName": "Ramen Labs LLC",
         "category": "Productivity",
         "capabilities": [
