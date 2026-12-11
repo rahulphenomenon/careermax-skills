@@ -24,6 +24,7 @@ npx skills add rahulphenomenon/careermax-skills
 ## What CareerMax does
 
 - **Find fresh jobs.** New postings every day, pulled directly from company career pages. They're ranked to fit your profile and preferences, with a fit score and a reason for each.
+- **Daily briefs.** Make it part of your routine: new jobs to apply to every evening and people to reach out to every morning. [Set them up](#your-briefs-every-weekday) once and they run on their own.
 - **Auto apply.** No more filling out similar questions on every application or creating an account on each employer's site. Choose the jobs you want and CareerMax handles the rest.
 - **Tailored applications.** Each application gets a tailored resume and cover letter. Questions are answered truthfully based on your profile. You can review before you submit, and anything you add or change is remembered for future applications.
 - **Track every application.** An inbox for your job applications and a board to track it all, so you don't lose out on saved jobs or hiring managers to follow up with.
@@ -40,6 +41,7 @@ Every workflow has the same shape: your assistant proposes, you decide, CareerMa
 | --- | --- |
 | **"Help me find a job with CareerMax"** | Share your résumé, or describe your experience. Your assistant drafts your whole profile (job preferences, the facts employers ask for, your applicant email and daily outreach), shows it once for your approval, then shows today's best jobs. |
 | **"Show me today's jobs"** | Today's new jobs, ranked against your real experience with a fit score and one line on why each fits, plus anything waiting on you. Pick the ones you want. |
+| **"Set up my daily briefs"** | Your assistant offers an evening apply brief and a morning outreach brief at times you pick, and sets them up as scheduled tasks (or gives you the steps). |
 | **"Apply to the top 3"** | CareerMax fills each application in a cloud browser while you watch progress. Your assistant drafts answers to any employer questions for you to accept, then reviews the finished application with you before it's sent (when Review before submit is on). |
 | **"How are my applications going?"** | One live view of every application: what's in progress, what needs you and what was submitted, plus replies from employers. |
 | **"Find hiring managers at Stripe"** | CareerMax finds the right people, best first, you pick who to contact, and your assistant drafts a short email and LinkedIn note for each. When you ask it to send an email, CareerMax sends it from your CareerMax applicant address and replies come to your CareerMax inbox. LinkedIn notes are yours to copy; they are never sent for you. |
