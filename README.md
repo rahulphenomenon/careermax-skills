@@ -120,8 +120,7 @@ Then sign in from a terminal with `hermes mcp login careermax` and ask Hermes fo
 | `skills/` | Six workflow skills in the [Agent Skills](https://agentskills.io) format, shared by every assistant |
 | `.claude-plugin/` | Claude plugin manifest, icon and the marketplace for `/plugin marketplace add` |
 | `.mcp.json` | MCP server for the Claude plugin |
-| `plugin.json`, `mcp.json` | ChatGPT plugin package in the Agent Plugins format (`node scripts/build-chatgpt.mjs` builds the upload) |
-| `scripts/validate.mjs` | Checks that every manifest lists the same skills and server |
+| `plugin.json`, `mcp.json` | ChatGPT plugin package in the Agent Plugins format |
 
 ## Privacy and support
 
