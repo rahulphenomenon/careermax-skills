@@ -37,7 +37,7 @@ If `get_profile` already has one, show it for review instead of asking.
 >
 > It's how CareerMax tracks your applications: employers reach you at **<the applicant address the result gives>** and CareerMax forwards everything to <their email>. You also get a personal page with your résumé and contact info to send to recruiters, at **<the page the result gives>**.
 
-The username is required. If they hesitate, explain that applications can't be tracked without one and offer alternatives (avery.chen, averyc). Never continue without one.
+The username is required. If they hesitate, explain that applications can't be tracked without one and offer alternatives (averyc, averychen2). Never continue without one.
 
 **4. Page and the rest of setup.** Only after they agree to that exact handle, claim it with `save_profile` (`username`); it's permanent. Then:
 

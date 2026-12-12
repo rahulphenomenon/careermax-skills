@@ -38,7 +38,7 @@ If cards don't render, list the 5 numbered with the reason, say how many more ar
 
 ## Needs you
 
-If `needsYou.applications` > 0, call `get_job_applications` and give each one a line (job, what's needed). Unread employer emails go in Inbox below, or here in the full brief.
+If the `applications` count under `needsYou` is above 0, call `get_job_applications` and give each one a line (job, what's needed). Unread employer emails go in Inbox below, or here in the full brief.
 
 ## Referrals (apply brief)
 
@@ -46,7 +46,7 @@ For applications submitted since the last brief, offer referral notes: find peop
 
 ## Outreach (outreach brief and full brief, when it's on)
 
-- If `outreach.today` has companies, the brief already ran today: show them again and search nothing.
+- If the `today` list under `outreach` has companies, the brief already ran today: show them again and search nothing.
 - Otherwise pick the companies as the server instructions describe and call `find_outreach_contacts` once.
 - Show each company as a short block:
 
