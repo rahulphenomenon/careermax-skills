@@ -2,7 +2,7 @@
 name: job-search-brief
 description: Runs the CareerMax job search brief — picks the user's top 5 from today's ranked jobs with a one-line reason each and shows the picker (with every other job under View all and Find more jobs), lists applications and employer emails that need them, and runs daily outreach. Has an evening apply mode and a morning outreach mode for the two scheduled briefs. Use for "run my CareerMax job search brief", "run my CareerMax apply brief", "run my CareerMax outreach brief", "what's new in my job search", "today's jobs", "find me jobs", "show me more jobs", and scheduled runs.
 license: MIT
-compatibility: Requires the CareerMax MCP server (https://mcp.careermax.ai/mcp) connected with the user's CareerMax account.
+compatibility: Requires the CareerMax MCP server connected with the user's CareerMax account.
 ---
 
 # Job search brief
@@ -27,7 +27,7 @@ Always start with `get_account_overview`. If setup is missing, switch to the get
    - `refreshing`: say today's jobs are being found, wait briefly and call again (at most twice).
    - `needs_preferences`: switch to the get-started skill.
 2. Choose the **top 5** against their real background, not just the score. Deal-breakers (cap at 40, and name them): needs sponsorship the job doesn't offer, on-site somewhere they won't move to, pay clearly below their floor, two or more levels off.
-   - `reason`: under 15 words, the specific link to something real ("Your Stripe ledger work maps to their payments team"). No generic praise.
+   - `reason`: under 15 words, the specific tie to something real ("Your Stripe ledger work maps to their payments team"). No generic praise.
    - `concern`: only for a real gap.
 3. `show_job_picker` with those 5 in your order. The card shows them, lists every other queued job under **View all**, and has **Find more jobs**.
 4. One headline and the top three in a sentence each: "14 new jobs today; 3 stand out." Then "Tick the ones you want and tap Apply, or open View all for the rest."
@@ -50,14 +50,14 @@ For applications submitted since the last brief, offer referral notes: find peop
 - Otherwise pick the companies as the server instructions describe and call `find_outreach_contacts` once.
 - Show each company as a short block:
 
-  **Acme** · acme.com
-  Hiring two senior product designers after a Series B in August ([source](https://example.com)).
+  **Acme**
+  Hiring two senior product designers after a Series B in August (TechCrunch, Aug 12).
   - Priya Shah, Design Director: leads the team you'd join.
   - Sam Lee, Staff Product Designer: your fintech work overlaps theirs.
   - Jo Park, Recruiter: owns design hiring.
 
 - People order: hiring manager or team lead in their function, then senior peers, then recruiters. Skip anyone without an email unless nobody else fits.
-- Offer one note: "Want me to draft a note to Priya?" Under 120 words, one concrete link to their experience, an easy ask, signed with their name.
+- Offer one note: "Want me to draft a note to Priya?" Under 120 words, one concrete tie to their experience, an easy ask, signed with their name.
 - In the morning brief, offer to send referral and outreach notes they approved but haven't sent yet (`send_email`, one person at a time), during the recipient's working day.
 
 ## Inbox (outreach brief)

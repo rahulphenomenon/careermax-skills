@@ -2,7 +2,7 @@
 name: applications
 description: Applies to jobs through CareerMax and sees each application through to submission — starts applications, tracks status, drafts answers to employer questions for the user to approve, reviews the finished application before the user submits, finds any application or employer reply in their history, and offers a referral intro once an application is sent. Use when the user picks jobs to apply to, asks about application status ("what needs me", "any update on my applications", "have I heard back from Stripe", "did I apply to X"), or wants to finish, review, submit or cancel an application.
 license: MIT
-compatibility: Requires the CareerMax MCP server (https://mcp.careermax.ai/mcp) connected with the user's CareerMax account.
+compatibility: Requires the CareerMax MCP server connected with the user's CareerMax account.
 ---
 
 # Applications
@@ -14,7 +14,7 @@ CareerMax fills the employer's form in a cloud browser, which takes a few minute
 - Call `apply_to_jobs` with the chosen item IDs, then `get_job_applications` with each `applicationId` and `wait: true`, and call it again while the application is still preparing. Carry each application the user asked for through to their sign-off: draft the answers, or review it. Never ask the user to check back.
 - Call `apply_to_jobs` once per job: a job that failed can't be started again.
 - A direct request for something that costs credits ("apply to these", "find someone at Ramp") is the go-ahead; mention the cost in a line. When the user taps Apply in the picker, the card sends their message ("Apply to these 2 jobs: …") with the exact `apply_to_jobs` call in context; make that call as given.
-- `insufficient_credits`: relay the message and the links it gives (upgrade plan, buy credits; ChatGPT results have none, so say they can manage their plan in the CareerMax app). Say nothing was started only when `started` is empty; otherwise name the applications that did start and say the rest need credits.
+- `insufficient_credits`: relay the message and the upgrade and buy-credits options it gives (ChatGPT results have none, so say they can manage their plan in the CareerMax app). Say nothing was started only when `started` is empty; otherwise name the applications that did start and say the rest need credits.
 - `needs_setup`: fix the missing steps with the get-started skill, then retry. As above, list anything in `started` before saying the rest are waiting on setup.
 - A job skipped as `setting_up` works on a second try: wait a minute, then apply to it again. One skipped as `account_sites_off` needs an employer account, and the user turned off the application password in CareerMax settings.
 - Tell the user once how review works for them, from `reviewBeforeSubmit`:
@@ -24,7 +24,7 @@ CareerMax fills the employer's form in a cloud browser, which takes a few minute
 
 ## When the user is needed
 
-The applications card tracks every application in this chat: waiting, filling in, questions for the user, ready for sign-off, submitted, or couldn't finish (with the employer link to finish it). It updates itself, so don't show it again. Call `show_applications` when the user asks how their applications are going, what needs them or to see them and no CareerMax applications card is in this conversation yet (a returning user in a new chat), or when they ask to open one (`applicationId`). `get_job_applications` is for your own reading: following an application (`wait: true`), reading its questions, and history questions answered in a sentence. Never send the user to careermax.ai for status. Fill the card with your work so the user only has to tap **Continue** or **Send application**.
+The applications card tracks every application in this chat: waiting, filling in, questions for the user, ready for sign-off, submitted, or couldn't finish (with the employer's page to finish it). It updates itself, so don't show it again. Call `show_applications` when the user asks how their applications are going, what needs them or to see them and no CareerMax applications card is in this conversation yet (a returning user in a new chat), or when they ask to open one (`applicationId`). `get_job_applications` is for your own reading: following an application (`wait: true`), reading its questions, and history questions answered in a sentence. Never send the user to the CareerMax website for status. Fill the card with your work so the user only has to tap **Continue** or **Send application**.
 
 **Card buttons.** In Claude they act on the card and tell you through context. In ChatGPT they send the user's own message (for example "Send my Product Manager application at Ramp.") with the exact tool call in context; that message is the user's approval: make the call as given, then confirm in one line. The user can type the same thing instead; handle it the same way, using `get_job_applications` with the `applicationId` for the ids.
 
@@ -40,10 +40,10 @@ The applications card tracks every application in this chat: waiting, filling in
   - Judge the application itself. Don't quote CareerMax's fit score; the user already chose the job.
   - **Changes** ("make those fixes", "change X"): don't save them one at a time, since each save makes CareerMax fill the form again. Store each with `suggest: true`, then ask if there's anything else or they're ready to send.
   - **Sign-off:** with Review before submit on, the user signs off on every application here. Their **Send application** means one `submit_application` call: with changes, pass them all in `answers` (CareerMax saves and sends it without another review); with none, pass the review's `snapshotHash` as `approvedSnapshotHash`. Here `answer_application` only saves; with Review before submit off, CareerMax submits once nothing is open, so Continue on answers is their last look. Only for this application's explicit approval: their card action or their own words.
-  - **Can't send right now:** if the result says CareerMax can't send it, say it's saved and ready, give the employer link from the result, and say they can finish it there or you can fill it in for them if you can control a browser. Don't guess why or when.
+  - **Can't send right now:** if the result says CareerMax can't send it, say it's saved and ready, give the employer's application page from the result, and say they can finish it there or you can fill it in for them if you can control a browser. Don't guess why or when.
 - **Queued and in progress** update live on the card; no need to narrate.
 - **A changed application:** if a save or submit says the application changed, call `get_job_applications` with the `applicationId`; the card already shows the latest. Cards check the latest state before acting, so a tap never acts on stale data.
-- **Failed or action needed:** say plainly that something went wrong (or what the employer site needs) and that nothing was sent, and give the employer link from the result. The card's row links to their site and keeps what CareerMax prepared (answers, résumé, cover letter) to copy from. Only if you can control a browser here (for example Claude in Chrome), offer to fill it in for them; otherwise don't mention it. Never start the same job again through CareerMax: it would fail the same way.
+- **Failed or action needed:** say plainly that something went wrong (or what the employer site needs) and that nothing was sent, and give the employer's application page from the result. The card's row opens their site and keeps what CareerMax prepared (answers, résumé, cover letter) to copy from. Only if you can control a browser here, offer to fill it in for them; otherwise don't mention it. Never start the same job again through CareerMax: it would fail the same way.
 - **Not confirmed:** CareerMax couldn't confirm it was sent; ask them to check their email or the employer site before applying again.
 
 ## Status questions

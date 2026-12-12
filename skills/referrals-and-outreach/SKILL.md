@@ -2,7 +2,7 @@
 name: referrals-and-outreach
 description: Finds the right people at a company through CareerMax, lets the user pick who to contact, and drafts a short, personal email and LinkedIn note for each, sent from their CareerMax address after they approve (or copied). Also builds a researched shortlist of companies worth reaching out to — recently funded, growing teams, strong fit. Use after an application is submitted, or when the user asks for referrals, intros, cold outreach, networking, or companies to target.
 license: MIT
-compatibility: Requires the CareerMax MCP server (https://mcp.careermax.ai/mcp) connected with the user's CareerMax account.
+compatibility: Requires the CareerMax MCP server connected with the user's CareerMax account.
 ---
 
 # Referrals and outreach
@@ -19,13 +19,13 @@ compatibility: Requires the CareerMax MCP server (https://mcp.careermax.ai/mcp) 
 Daily outreach in the job search brief already suggests 3 new companies a day with people to contact (`find_outreach_contacts`); if it's off and the user wants that routine, offer to turn it on with `save_profile` (`dailyOutreach: true`). For a one-off list beyond that:
 
 1. Agree on what "good fit" means in one exchange: stage, industry, size, location, what they want to do.
-2. Research with web search. Prefer recent, sourced signals: a funding round in the last 6 months, new leadership in their function, open roles near theirs, product launches. Link the source for each signal.
+2. Research with web search. Prefer recent, sourced signals: a funding round in the last 6 months, new leadership in their function, open roles near theirs, product launches. Cite the source for each signal.
 3. Present 5-10 companies, each with the signal and one line on why the user fits. Ask which to pursue.
 4. For each chosen company, call `find_people_at_company` with mode `outreach` and the company name or its website domain as `company`, never a `pipelineJobId` (1 credit each, refunded if empty; say the total before running several), then pick, draft and send as above.
 
 ## Writing
 
 - Under 120 words. Plain subject line ("Referral for the Payments PM role", "Question about Ramp's platform team").
-- One concrete link between the user's real experience and the person's team. No flattery, no "I hope this finds you well", no buzzwords.
+- One concrete tie between the user's real experience and the person's team. No flattery, no "I hope this finds you well", no buzzwords.
 - An easy ask: a referral if they think it's a fit, or 15 minutes.
-- Sign with the user's name. Mention the job link for referrals.
+- Sign with the user's name. Name the job for referrals.

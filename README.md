@@ -96,7 +96,7 @@ To schedule the briefs, ask ChatGPT, for example "Every weekday at 7 PM, run my 
 hermes skills tap add rahulphenomenon/careermax-skills
 ```
 
-Add the CareerMax server to `~/.hermes/config.yaml`:
+Add the CareerMax server to your Hermes MCP servers:
 
 ```yaml
 mcp_servers:
@@ -119,7 +119,6 @@ Then sign in from a terminal with `hermes mcp login careermax` and ask Hermes fo
 | --- | --- |
 | `skills/` | Six workflow skills in the [Agent Skills](https://agentskills.io) format, shared by every assistant |
 | `.claude-plugin/` | Claude plugin manifest, icon and the marketplace for `/plugin marketplace add` |
-| `.mcp.json` | MCP server for the Claude plugin |
 
 ## People and contact data
 
@@ -137,7 +136,7 @@ CareerMax sends no bulk email, sequences or automated cold email, and scheduled 
 
 CareerMax acts only on the account you sign in with. Nothing is submitted or sent without your approval or your Review before submit setting. Read the [privacy policy](https://careermax.ai/privacy) and [terms](https://careermax.ai/terms). For help, email [support@careermax.ai](mailto:support@careermax.ai).
 
-Coming from the older `@careermax/agent-toolkit` and API keys? You no longer need either. Remove the old `careermax` skill and install this one; sign-in now happens in your assistant.
+Coming from the older `@careermax/agent-toolkit`? You no longer need it. Remove the old `careermax` skill and install this one; sign-in now happens in your assistant.
 
 ## License
 

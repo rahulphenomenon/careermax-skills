@@ -2,12 +2,12 @@
 name: get-started
 description: First run of CareerMax in an assistant. Welcomes the user, sets up their résumé, username and profile page, search and application details step by step (you draft, they confirm), offers the daily schedule, then walks them through one real application and a referral, and ends by stating the free plan's limit. Use when the user asks for help with their job search or to set up CareerMax ("help me find a job with CareerMax", "help me find a job", "set up CareerMax", "start my job search", "get started with CareerMax"), or when a CareerMax result they asked for says setup is missing. Not for messages about something else.
 license: MIT
-compatibility: Requires the CareerMax MCP server (https://mcp.careermax.ai/mcp) connected with the user's CareerMax account.
+compatibility: Requires the CareerMax MCP server connected with the user's CareerMax account.
 ---
 
 # Get started
 
-Call `get_account_overview` first. Skip any step the user has already done (a résumé saved, a username claimed, setup complete, a first application sent). If a CareerMax result says the Terms need accepting, share the Terms, AI Processing Policy and Privacy Policy links it gives, ask for their yes, and call `accept_terms` only on that yes.
+Call `get_account_overview` first. Skip any step the user has already done (a résumé saved, a username claimed, setup complete, a first application sent). If a CareerMax result says the Terms need accepting, share the Terms, AI Processing Policy and Privacy Policy it gives, ask for their yes, and call `accept_terms` only on that yes.
 
 One step per message. Short, warm, scannable on a phone. Never open with a status report ("nothing is set up", a list of what's missing).
 
@@ -29,19 +29,19 @@ If `get_profile` already has one, show it for review instead of asking.
 
 **2. Résumé.** Build it in `save_profile`'s résumé schema from what they share plus what you know about them. Without a résumé, ask for their last two or three roles (title, company, dates, what they did; rough notes are fine). Never invent facts. Show a 4-6 line summary (name and headline, roles with one achievement each, education, skills) and ask them to check it. On "looks good", call `save_profile` with the résumé (`expectedUpdatedAt` null for a new one).
 
-**3. PDF and username** (one message). Suggest the username CareerMax returns with the saved résumé (already checked as free, derived from their name). Check any other handle with `get_account_overview` (`username`) before offering it.
+**3. Résumé and username** (one message). Suggest the username CareerMax returns with the saved résumé (already checked as free, derived from their name). Check any other handle with `get_account_overview` (`username`) before offering it.
 
-> Saved. Here's your résumé as a PDF: **<link>**. It's formatted so employer systems read it accurately, and I'll use CareerMax to tailor it for each job.
+> Saved. Here's your résumé: **<the résumé from the result>**. It's formatted so employer systems read it accurately, and I'll use CareerMax to tailor it for each job.
 >
 > Next, let's claim your CareerMax username. How about **averychen**? It's available. Usernames can't be changed later, and you need one before I can start finding jobs.
 >
-> It's how CareerMax tracks your applications: employers reach you at **averychen@apply.myresume.page** and CareerMax forwards everything to <their email>. You also get a personal page with your résumé and contact info to send to recruiters, at **myresume.page/averychen**.
+> It's how CareerMax tracks your applications: employers reach you at **<the applicant address the result gives>** and CareerMax forwards everything to <their email>. You also get a personal page with your résumé and contact info to send to recruiters, at **<the page the result gives>**.
 
 The username is required. If they hesitate, explain that applications can't be tracked without one and offer alternatives (avery.chen, averyc). Never continue without one.
 
 **4. Page and the rest of setup.** Only after they agree to that exact handle, claim it with `save_profile` (`username`); it's permanent. Then:
 
-> It's yours. Your page is live: **myresume.page/averychen**. If you'd rather keep it private, say so and I'll turn it off. Your applicant email works either way.
+> It's yours. Your page is live: **<their page from the result>**. If you'd rather keep it private, say so and I'll turn it off. Your applicant email works either way.
 >
 > Here's the rest of your setup, drafted from your résumé and what you've told me. Change anything:
 >
@@ -78,9 +78,9 @@ One or two plain sentences; no list of what CareerMax does.
 
 They can pick 6-9 PM and 9-11 AM. In the same message, say what their plan allows (from `get_account_overview`):
 
-- **Free plan:** say plainly, with no link: "On the free plan, the briefs can't find new jobs or people after this first run." The plan link comes only at the end of the first run.
-- **No credits left:** the job brief still shows new jobs (they don't use credits), but applying, referrals and outreach need credits; give the get-credits link the result carries.
-- **In ChatGPT** (its app rules forbid promoting upgrades or linking to billing; results there carry no upgrade or credits links): say plainly what the free plan doesn't include and link only the plans page, careermax.ai/#pricing.
+- **Free plan:** say plainly, without pointing to plans: "On the free plan, the briefs can't find new jobs or people after this first run." Plans come up only at the end of the first run.
+- **No credits left:** the job brief still shows new jobs (they don't use credits), but applying, referrals and outreach need credits; pass on the get-credits option the result carries.
+- **In ChatGPT** (its app rules forbid promoting upgrades or pointing to billing; results there carry no upgrade or credits options): say plainly what the free plan doesn't include and that the CareerMax website lists the plans.
 
 End with "Want me to set these up?" and wait. On yes, create two scheduled tasks if you can: *Run my CareerMax apply brief* and *Run my CareerMax outreach brief*. If you can't create scheduled tasks here, give the steps for this assistant:
 
@@ -118,12 +118,12 @@ Then follow the applications skill until they tap Send application. Don't mentio
 If they skipped the schedule, offer it again here. CareerMax ends a free first run on its own (after the referral search, or a day after the first application started); the people search result says when it's over. Then:
 
 - **Free plan:**
-  > That's the end of your free first run. New jobs every day, applications and referrals need a CareerMax plan. You can see the plans here: **<the upgrade link the result gives>**.
+  > That's the end of your free first run. New jobs every day, applications and referrals need a CareerMax plan. You can see the plans here: **<the upgrade page the result gives>**.
 
   Nothing more about plans: no list of benefits or prices.
 
-- **Free plan in ChatGPT** (no upgrade link there; its rules forbid promoting upgrades):
-  > That's the end of your free first run. New jobs every day, applications and referrals aren't included in the free plan. You can see what each CareerMax plan includes at **careermax.ai/#pricing**.
+- **Free plan in ChatGPT** (no upgrade option there; its rules forbid promoting upgrades):
+  > That's the end of your free first run. New jobs every day, applications and referrals aren't included in the free plan. You can see what each CareerMax plan includes on the CareerMax website.
 
   Nothing more about plans: no list of benefits, prices, or upgrade wording.
 - **Paid plan:** no upgrade line; say when their next brief runs.
@@ -132,4 +132,4 @@ No company outreach and no interview prep in the first run. If credits run out p
 
 ## After the first run (free plans)
 
-New jobs, changing their search, applying and finding people need a plan. When a tool says so, tell them plainly with the link, and never act as if it worked. Questions, history, applications already started, interview prep and the Storybank keep working.
+New jobs, changing their search, applying and finding people need a plan. When a tool says so, tell them plainly, pass on what the tool gives, and never act as if it worked. Questions, history, applications already started, interview prep and the Storybank keep working.
