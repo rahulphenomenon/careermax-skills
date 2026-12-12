@@ -11,14 +11,14 @@
 
 <p align="center">
   <a href="https://careermax.ai/ai-agent">Website</a> ·
-  <a href="#set-up">Set up</a> ·
+  <a href="#guides">Guides</a> ·
   <a href="https://careermax.ai/docs">Docs</a>
 </p>
 
 ## What CareerMax does
 
 - **Find fresh jobs.** New postings every day, pulled directly from company career pages. They're ranked to fit your profile and preferences, with a fit score and a reason for each.
-- **Daily briefs.** Make it part of your routine: new jobs to apply to every evening and people to reach out to every morning. [Set them up](#your-briefs-every-weekday) once and they run on their own.
+- **Daily briefs.** Make it part of your routine: new jobs to apply to every evening and people to reach out to every morning. [Schedule them](#your-briefs-every-weekday) once and they run on their own.
 - **Auto apply.** No more filling out similar questions on every application or creating an account on each employer's site. Choose the jobs you want and CareerMax handles the rest.
 - **Tailored applications.** Each application gets a tailored resume and cover letter. Questions are answered truthfully based on your profile. You can review before you submit, and anything you add or change is remembered for future applications.
 - **Track every application.** An inbox for your job applications and a board to track it all, so you don't lose out on saved jobs or hiring managers to follow up with.
@@ -35,7 +35,7 @@ Every workflow has the same shape: your assistant proposes, you decide, CareerMa
 | --- | --- |
 | **"Help me find a job with CareerMax"** | Share your résumé, or describe your experience. Your assistant drafts your whole profile (job preferences, the facts employers ask for, your applicant email and daily outreach), shows it once for your approval, then shows today's best jobs. |
 | **"Show me today's jobs"** | Today's new jobs, ranked against your real experience with a fit score and one line on why each fits, plus anything waiting on you. Pick the ones you want. |
-| **"Set up my daily briefs"** | Your assistant offers an evening apply brief and a morning outreach brief at times you pick, and sets them up as scheduled tasks (or gives you the steps). |
+| **"Schedule my daily briefs"** | Your assistant offers an evening apply brief and a morning outreach brief at times you pick, and schedules them for you. |
 | **"Apply to the top 3"** | CareerMax fills each application in a cloud browser while you watch progress. Your assistant drafts answers to any employer questions for you to accept, then reviews the finished application with you before it's sent (when Review before submit is on). |
 | **"How are my applications going?"** | One live view of every application: what's in progress, what needs you and what was submitted, plus replies from employers. |
 | **"Find hiring managers at Stripe"** | CareerMax finds the right people, best first, you pick who to contact, and your assistant drafts a short email and LinkedIn note for each. When you ask it to send an email, CareerMax sends it from your CareerMax applicant address and replies come to your CareerMax inbox. LinkedIn notes are yours to copy; they are never sent for you. |
@@ -44,26 +44,24 @@ Every workflow has the same shape: your assistant proposes, you decide, CareerMa
 
 You stay in charge. CareerMax only applies to jobs you pick, never submits without your approval unless you turned off **Review before submit** in the app, and never sends a message you haven't approved. Nothing that costs credits runs without your go-ahead: an application costs 1 credit, a contact search 1 (refunded when nobody is found), and each daily outreach company 1 (free when nobody is found). Interview prep, where your assistant researches the company with its own web search, and the Storybank use no credits.
 
-Each new account gets free credits to try out all features in a guided first run: setup, a real application and a referral. A CareerMax plan adds new jobs every day, more applications and referrals, and higher usage limits.
+Each new account gets free credits to try out all features in a guided first run: your profile, a real application and a referral. A CareerMax plan adds new jobs every day, more applications and referrals, and higher usage limits.
 
 ## Your briefs every weekday
 
-CareerMax works best as two short weekday briefs, set up as scheduled tasks in your assistant:
+CareerMax works best as two short weekday briefs, scheduled in your assistant:
 
 - **Apply brief**, in the evening (7 PM by default): new jobs that match you and anything that needs you. Prompt: *Run my CareerMax apply brief*
 - **Outreach brief**, in the morning (10 AM by default): people to contact and notes ready to send. Prompt: *Run my CareerMax outreach brief*
 
 *Run my CareerMax job search brief* still runs the full brief any time. A scheduled brief never applies, submits or sends anything on its own; it gets everything ready for you to approve.
 
-## Set up
+## Guides
 
-You need a CareerMax account, and you can create one when you connect. Step-by-step setup for each assistant is in the CareerMax docs:
+Guides for each assistant are in the CareerMax docs:
 
 - [Claude](https://careermax.ai/docs/set-up-claude): the Claude apps and Claude Code
 - [ChatGPT](https://careermax.ai/docs/set-up-chatgpt)
 - [Hermes, Cursor and other assistants](https://careermax.ai/docs/for-ai-agents)
-
-Then say **"Help me find a job"**. To get the briefs every weekday, schedule the two prompts above: in Claude as a scheduled task on a paid plan, and in ChatGPT by asking, for example "Every weekday at 7 PM, run my CareerMax apply brief".
 
 ## What's in this repository
 
@@ -87,8 +85,6 @@ CareerMax sends no bulk email, sequences or automated cold email, and scheduled 
 ## Privacy and support
 
 CareerMax acts only on the account you sign in with. Nothing is submitted or sent without your approval or your Review before submit setting. Read the [privacy policy](https://careermax.ai/privacy) and [terms](https://careermax.ai/terms). For help, email [support@careermax.ai](mailto:support@careermax.ai).
-
-Coming from the older `@careermax/agent-toolkit`? You no longer need it. Remove the old `careermax` skill and use this one; sign-in now happens in your assistant.
 
 ## License
 
