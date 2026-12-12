@@ -57,18 +57,7 @@ CareerMax works best as two short weekday briefs, scheduled in your assistant:
 
 ## Guides
 
-Guides for each assistant are in the CareerMax docs:
-
-- [Claude](https://careermax.ai/docs/set-up-claude): the Claude apps and Claude Code
-- [ChatGPT](https://careermax.ai/docs/set-up-chatgpt)
-- [Hermes, Cursor and other assistants](https://careermax.ai/docs/for-ai-agents)
-
-## What's in this repository
-
-| Path | For |
-| --- | --- |
-| `skills/` | Six workflow skills in the [Agent Skills](https://agentskills.io) format, shared by every assistant |
-| `.claude-plugin/` | Claude plugin manifest, icon and marketplace |
+Guides for Claude, ChatGPT and other assistants are in the [CareerMax docs](https://careermax.ai/docs). This repository holds six workflow skills in the [Agent Skills](https://agentskills.io) format, shared by every assistant.
 
 ## People and contact data
 
