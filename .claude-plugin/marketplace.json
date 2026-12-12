@@ -12,7 +12,7 @@
       "name": "careermax",
       "source": "./",
       "description": "AI agent for your job search: tailored job applications, referrals and interview prep, with fresh jobs every day and every application tracked.",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "category": "productivity",
       "homepage": "https://careermax.ai/ai-agent"
     }
