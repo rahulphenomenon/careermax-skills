@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.svg" width="72" height="72" alt="CareerMax">
+  <img src=".claude-plugin/icon.png" width="72" height="72" alt="CareerMax">
 </p>
 
 <h1 align="center">CareerMax: AI agent for your job search</h1>
@@ -120,7 +120,6 @@ Then sign in from a terminal with `hermes mcp login careermax` and ask Hermes fo
 | `skills/` | Six workflow skills in the [Agent Skills](https://agentskills.io) format, shared by every assistant |
 | `.claude-plugin/` | Claude plugin manifest, icon and the marketplace for `/plugin marketplace add` |
 | `.mcp.json` | MCP server for the Claude plugin |
-| `plugin.json`, `mcp.json` | ChatGPT plugin package in the Agent Plugins format |
 
 ## People and contact data
 
