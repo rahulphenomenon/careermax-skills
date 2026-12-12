@@ -11,15 +11,9 @@
 
 <p align="center">
   <a href="https://careermax.ai/ai-agent">Website</a> ·
-  <a href="#claude">Claude</a> ·
-  <a href="#chatgpt">ChatGPT</a> ·
-  <a href="#hermes">Hermes</a> ·
-  <a href="#any-other-agent">Other agents</a>
+  <a href="#set-up">Set up</a> ·
+  <a href="https://careermax.ai/docs">Docs</a>
 </p>
-
-```bash
-npx skills add rahulphenomenon/careermax-skills
-```
 
 ## What CareerMax does
 
@@ -61,64 +55,22 @@ CareerMax works best as two short weekday briefs, set up as scheduled tasks in y
 
 *Run my CareerMax job search brief* still runs the full brief any time. A scheduled brief never applies, submits or sends anything on its own; it gets everything ready for you to approve.
 
-## Install
+## Set up
 
-You need a CareerMax account. If you don't have one, you can create it when you connect.
+You need a CareerMax account, and you can create one when you connect. Step-by-step setup for each assistant is in the CareerMax docs:
 
-### Claude
+- [Claude](https://careermax.ai/docs/set-up-claude): the Claude apps and Claude Code
+- [ChatGPT](https://careermax.ai/docs/set-up-chatgpt)
+- [Hermes, Cursor and other assistants](https://careermax.ai/docs/for-ai-agents)
 
-**Claude apps (web, desktop, mobile)**
-1. Find **CareerMax** in the Claude directory: **Customize → Connectors** for the connector, or **Customize → Plugins** for the plugin with its skills. Until the directory listing is live, open **Customize → Connectors**, select **+**, choose **Add custom connector**, name it CareerMax and paste `https://mcp.careermax.ai/mcp`.
-2. Sign in to CareerMax when asked.
-3. Say **"Help me find a job"**.
-
-The plugin adds the six skills in `skills/` on top of the connector. Without them Claude still knows the workflows from the server.
-
-To schedule the briefs on a paid Claude plan, open **Scheduled**, select **New task**, then **Set up manually**, and create one task for each prompt (*Run my CareerMax apply brief* and *Run my CareerMax outreach brief*) on weekdays at the time you want. Otherwise, say either prompt whenever you like.
-
-**Claude Code**
-```bash
-/plugin marketplace add rahulphenomenon/careermax-skills
-/plugin install careermax@careermax
-```
-
-### ChatGPT
-
-1. Find **CareerMax** in the ChatGPT plugins directory and install it. Until the listing is live, open **Plugins** in the sidebar, select **Add**, then **Add custom MCP server**, name it CareerMax, paste `https://mcp.careermax.ai/mcp` as the **Server URL** with **Authentication** left on **OAuth**, then select **Create as a plugin**.
-2. Sign in to CareerMax when asked.
-3. Say **"@CareerMax run my job search brief"**. Pick jobs in the card that opens beside the chat.
-
-To schedule the briefs, ask ChatGPT, for example "Every weekday at 7 PM, run my CareerMax apply brief" and "Every weekday at 10 AM, run my CareerMax outreach brief". In ChatGPT Work you can also ask CareerMax to let you know when an application needs you.
-
-### Hermes
-
-```bash
-hermes skills tap add rahulphenomenon/careermax-skills
-```
-
-Add the CareerMax server to your Hermes MCP servers:
-
-```yaml
-mcp_servers:
-  careermax:
-    url: "https://mcp.careermax.ai/mcp"
-    auth: oauth
-```
-
-Then sign in from a terminal with `hermes mcp login careermax` and ask Hermes for your job search brief.
-
-### Any other agent
-
-1. Install the skills: `npx skills add rahulphenomenon/careermax-skills`
-2. Connect the remote MCP server `https://mcp.careermax.ai/mcp` (Streamable HTTP, OAuth 2.1 sign-in with your CareerMax account).
-3. Ask for your job search brief.
+Then say **"Help me find a job"**. To get the briefs every weekday, schedule the two prompts above: in Claude as a scheduled task on a paid plan, and in ChatGPT by asking, for example "Every weekday at 7 PM, run my CareerMax apply brief".
 
 ## What's in this repository
 
 | Path | For |
 | --- | --- |
 | `skills/` | Six workflow skills in the [Agent Skills](https://agentskills.io) format, shared by every assistant |
-| `.claude-plugin/` | Claude plugin manifest, icon and the marketplace for `/plugin marketplace add` |
+| `.claude-plugin/` | Claude plugin manifest, icon and marketplace |
 
 ## People and contact data
 
@@ -136,7 +88,7 @@ CareerMax sends no bulk email, sequences or automated cold email, and scheduled 
 
 CareerMax acts only on the account you sign in with. Nothing is submitted or sent without your approval or your Review before submit setting. Read the [privacy policy](https://careermax.ai/privacy) and [terms](https://careermax.ai/terms). For help, email [support@careermax.ai](mailto:support@careermax.ai).
 
-Coming from the older `@careermax/agent-toolkit`? You no longer need it. Remove the old `careermax` skill and install this one; sign-in now happens in your assistant.
+Coming from the older `@careermax/agent-toolkit`? You no longer need it. Remove the old `careermax` skill and use this one; sign-in now happens in your assistant.
 
 ## License
 
