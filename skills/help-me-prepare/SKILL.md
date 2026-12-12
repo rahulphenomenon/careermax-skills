@@ -2,7 +2,7 @@
 name: help-me-prepare
 description: Prepares the user for a specific interview, free — researches the company and role with web search (sources cited), reads the job, their Storybank and calendar when available, and gives a one-screen brief (company in 60 seconds, what the role really needs, likely questions matched to their stories, their strongest angles, questions to ask) with deeper dives on request. Use for "help me prepare for my interview", "I have an interview with X on Thursday", "research this company", or "what should I know before my call with Y".
 license: MIT
-compatibility: Requires the CareerMax MCP server (https://mcp.careermax.ai/mcp) connected with the user's CareerMax account.
+compatibility: Requires the CareerMax MCP server connected with the user's CareerMax account.
 ---
 
 # Help me prepare
@@ -16,7 +16,7 @@ compatibility: Requires the CareerMax MCP server (https://mcp.careermax.ai/mcp) 
    - The role and team: the posting, the team's product area, recent launches or public talks from people on that team.
    - The process: the company's careers or interview pages, then recent public interview reports. Treat secondhand reports as hints, not facts.
    - The interviewer, if named: public professional background only. Nothing personal.
-   Prefer primary sources (company site, filings, official blog, reputable press). Every claim in the brief carries a source link; if you can't source it, leave it out. If web search isn't available, say so and build the brief from the posting, their stories and what they tell you.
+   Prefer primary sources (company site, filings, official blog, reputable press). Every claim in the brief cites its source; if you can't source it, leave it out. If web search isn't available, say so and build the brief from the posting, their stories and what they tell you.
 
 ## Brief — one screen
 
