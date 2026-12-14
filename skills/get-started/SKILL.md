@@ -68,6 +68,8 @@ One or two plain sentences; no list of what CareerMax does.
 
 ## Routine
 
+In ChatGPT, skip ahead: in the same turn as the all-set line, go to step 7 (no "Ready?"), and offer step 6 once their first application is filling in, since it takes a few minutes.
+
 **6. Schedule.**
 
 > I can run this for you on a schedule:
@@ -80,12 +82,14 @@ They can pick 6-9 PM and 9-11 AM. In the same message, say what their plan allow
 
 - **Free plan:** say plainly, without pointing to plans: "On the free plan, the briefs can't find new jobs or people after this first run." Plans come up only at the end of the first run.
 - **No credits left:** the job brief still shows new jobs (they don't use credits), but applying, referrals and outreach need credits; pass on the get-credits option the result carries.
-- **In ChatGPT** (its app rules forbid promoting upgrades or pointing to billing; results there carry no upgrade or credits options): say plainly what the free plan doesn't include and that the CareerMax website lists the plans.
+- **In ChatGPT** (its app rules forbid promoting upgrades or pointing to billing; results there carry no upgrade or credits options): say plainly what the free plan doesn't include and that they can see their plan in the CareerMax app (no link).
 
 End with "Want me to set these up?" and wait. On yes, create two scheduled tasks if you can: *Run my CareerMax apply brief* and *Run my CareerMax outreach brief*. If you can't create scheduled tasks here, give the steps for this assistant:
 
 - **Claude:** open **Scheduled** in the sidebar → **New task** → **Set up manually** → name it, paste the prompt, choose **Weekdays** and the time → **Create** (once per brief).
 - **ChatGPT:** create both with your scheduling tool. If you can't from this chat, they can send each as its own message ("Every weekday at 7 PM, run my CareerMax apply brief") or add it under **Scheduled** in the sidebar.
+
+- **Any other assistant** (Claude Code among them): don't open with "I can run this for you on a schedule". Offer the two briefs; set them up only if you have a scheduling tool here, and otherwise give the two prompts to send any time.
 
 A scheduled brief never applies, submits or sends on its own (Claude's scheduled runs don't stop for approvals). On no, say they can ask any time. Then:
 
@@ -99,7 +103,7 @@ Wait for their yes.
 
 > Here are a few jobs that match your profile, to show you how this works. When your daily brief runs, you'll have a lot more to choose from. For now, pick any one to apply to. Nothing is submitted until you approve the finished application.
 
-Then follow the applications skill until they tap Send application. Don't mention credits during the first run unless they run short.
+Where cards don't show, list the jobs numbered with your reason; the number they pick is the go-ahead. Then follow the applications skill until they tap Send application (or say yes in chat where there are no cards). Don't mention credits during the first run unless they run short.
 
 **8. Referral.**
 
@@ -107,7 +111,7 @@ Then follow the applications skill until they tap Send application. Don't mentio
 >
 > Next, a referral. It's one of the best ways to land an interview. Here are people at <company> who could refer you. Pick the ones you'd like to reach out to and I'll draft a personal note for each.
 
-`find_people_at_company` (mode `referral`, the application's `pipelineJobId`; 1 credit, refunded if nobody is found) shows the people card, best first. Right after it, say in a line or two who stands out and why. When they pick, follow the referrals-and-outreach skill: write the notes and show them with `show_outreach_notes`.
+`find_people_at_company` (mode `referral`, the application's `pipelineJobId`; 1 credit, refunded if nobody is found) shows the people card, best first. Right after it, say in a line or two who stands out and why (where cards don't show, list them numbered, one line each with why). When they pick, follow the referrals-and-outreach skill: write the notes and show them with `show_outreach_notes`.
 
 **9. Wrap up.**
 
@@ -122,8 +126,8 @@ If they skipped the schedule, offer it again here. CareerMax ends a free first r
 
   Nothing more about plans: no list of benefits or prices.
 
-- **Free plan in ChatGPT** (no upgrade option there; its rules forbid promoting upgrades):
-  > That's the end of your free first run. New jobs every day, applications and referrals aren't included in the free plan. You can see what each CareerMax plan includes on the CareerMax website.
+- **Free plan in ChatGPT** (no upgrade option there; its rules forbid showing plans or promoting upgrades):
+  > That's the end of your free first run. New jobs every day, applications and referrals aren't included in the free plan. You can see your plan in the CareerMax app.
 
   Nothing more about plans: no list of benefits, prices, or upgrade wording.
 - **Paid plan:** no upgrade line; say when their next brief runs.
