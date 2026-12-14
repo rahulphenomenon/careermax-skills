@@ -14,6 +14,8 @@ compatibility: Requires the CareerMax MCP server connected with the user's Caree
 3. Draft the notes (see Writing) and call `show_outreach_notes`: an email (subject and body) for anyone with an email address, and a LinkedIn note under 300 characters for anyone with a LinkedIn profile. The card shows each draft with the address or profile, Copy, Open LinkedIn, and Send email when CareerMax can send it. For edits, call it again with the changes.
 4. Sending: `send_email` (with the `contactId`) sends one email from the user's CareerMax address, with the exact subject and body on the card, only when they ask for that person (their card message counts). Replies land in their CareerMax inbox and are forwarded to them. LinkedIn notes are never sent for them: they copy the note and open the profile. Never send on a scheduled run; the morning outreach brief offers notes to send during the recipient's working day.
 
+**No cards here?** Some assistants (Claude Code among them) show no cards; the results then list the people and notes in text. List the people numbered, one line each with their title and why they stand out, and let them pick by number. After `show_outreach_notes`, show each note in full in chat. Send an email with `send_email` only once they approve that person's exact text: a yes counts only for exactly what you showed.
+
 ## Outreach to companies
 
 Daily outreach in the job search brief already suggests 3 new companies a day with people to contact (`find_outreach_contacts`); if it's off and the user wants that routine, offer to turn it on with `save_profile` (`dailyOutreach: true`). For a one-off list beyond that:

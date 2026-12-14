@@ -34,7 +34,7 @@ Always start with `get_account_overview`. If setup is missing, switch to the get
 
 When they ask for more ("more jobs", "anything else?"), call `find_more_jobs`, then `show_job_picker` with your top picks among the new ones. Relay its message as is when it adds nothing (daily limit, caught up, free plan).
 
-If cards don't render, list the 5 numbered with the reason, say how many more are queued, and ask which numbers to apply to.
+**No cards here?** Some assistants (Claude Code among them) show no cards; the picker's result then lists the jobs in text. Show the 5 numbered, one line each with your reason, say how many more are queued, and ask which numbers to apply to. Their numbers are the go-ahead: call `apply_to_jobs` with those item IDs without asking again. Needs you, referrals and outreach work the same way: lists numbered in chat, and a yes counts only for exactly what you showed.
 
 ## Needs you
 
