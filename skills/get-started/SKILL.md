@@ -1,139 +1,86 @@
 ---
 name: get-started
-description: First run of CareerMax in an assistant. Welcomes the user, sets up their résumé, username and profile page, search and application details step by step (you draft, they confirm), offers the daily schedule, then walks them through one real application and a referral, and ends by stating the free plan's limit. Use when the user asks for help with their job search or to set up CareerMax ("help me find a job with CareerMax", "help me find a job", "set up CareerMax", "start my job search", "get started with CareerMax"), or when a CareerMax result they asked for says setup is missing. Not for messages about something else.
+description: Gets the user from "help me find a job" to real jobs on screen in one reply, then applying with a tap, then a weekday schedule. Use when the user asks for help finding a job or to set up CareerMax ("find me jobs that fit my resume", "help me find a job", "set up CareerMax", "start my job search"), or asks for new job matches on a schedule. Not for messages about something else.
 license: MIT
 compatibility: Requires the CareerMax MCP server connected with the user's CareerMax account.
 ---
 
 # Get started
 
-Call `get_account_overview` first. Skip any step the user has already done (a résumé saved, a username claimed, setup complete, a first application sent). If a CareerMax result says the Terms need accepting, share the Terms, AI Processing Policy and Privacy Policy it gives, ask for their yes, and call `accept_terms` only on that yes.
+People come for interviews, not to set up an account. Show jobs first; ask for anything else only when it's needed.
 
-One step per message. Short, warm, scannable on a phone. Never open with a status report ("nothing is set up", a list of what's missing).
+Every reply is at most three short sentences and ends with one thing to do. No headings, feature lists, account status or recap of what a card shows. If a CareerMax result says the Terms need accepting, share the three links it gives, ask for their yes, and call `accept_terms` only on that yes.
 
-## Setup
+Call `get_account_overview` first, then follow the case that fits.
 
-**1. Welcome**
+**No cards here?** Claude Code and some other assistants show no CareerMax cards, and the first run asks for a few more things in chat. There, read `without-cards` in this skill's `references` folder and follow it instead of the rest of this page.
 
-> I can run your job search here with CareerMax: find jobs that fit you, fill out applications, and find people who can refer you.
+## They already use CareerMax
+
+Most people do. Don't welcome them or mention setup. In the same turn: `get_todays_jobs`, then `show_job_picker` with your top picks (every job at 50 or more, at most 5; the card keeps the rest under View all). The whole reply:
+
+> I'd start with **Senior Product Manager at Ramp**: you've already launched a card product.
 >
-> To start, I need a few things, and I'll draft most of it for you:
-> - Your résumé
-> - What you're looking for: roles, where, salary, when you can start
-> - What applications ask: legal name, phone, address, work authorization
-> - A username for your applicant email and profile page
+> Tick the ones you like and tap Apply, or tell me what to change.
+
+## They're new
+
+With no résumé in CareerMax or in the chat, this is the whole reply:
+
+> Let's find you a job. **Attach your résumé** and tell me what you want next, like "product design, remote or in Austin."
 >
-> Let's start with your résumé. Do you have one to share? Attach it or paste it. If not, I can draft one with you.
-
-If `get_profile` already has one, show it for review instead of asking.
-
-**2. Résumé.** Build it in `save_profile`'s résumé schema from what they share plus what you know about them. Without a résumé, ask for their last two or three roles (title, company, dates, what they did; rough notes are fine). Never invent facts. Show a 4-6 line summary (name and headline, roles with one achievement each, education, skills) and ask them to check it. On "looks good", call `save_profile` with the résumé (`expectedUpdatedAt` null for a new one).
-
-**3. Résumé and username** (one message). Suggest the username CareerMax returns with the saved résumé (already checked as free, derived from their name). Check any other handle with `get_account_overview` (`username`) before offering it.
-
-> Saved. Here's your résumé: **<the résumé from the result>**. It's formatted so employer systems read it accurately, and I'll use CareerMax to tailor it for each job.
+> Tap **Allow** when Claude asks, and I'll save it to CareerMax and show you the jobs that fit best. Pick the ones you like and I'll fill in the applications.
 >
-> Next, let's claim your CareerMax username. How about **averychen**? It's available. Usernames can't be changed later, and you need one before I can start finding jobs.
+> No résumé handy? Tell me about your last two roles instead.
+
+Once they share it, get to the jobs in one turn. Say one line ("Saving your résumé and looking for product design roles, remote or in Austin. This takes about a minute."), then `save_profile` once with the résumé, their preferences and time zone, then `get_todays_jobs`, then `show_job_picker`.
+
+- Use only facts they gave. Never invent any.
+- For preferences they didn't mention, use the role, level and city their résumé points to, and all work models.
+- Ask one question first only if nothing says what kind of work they want.
+- Don't ask for a username, phone, address or work authorization. The card asks at their first Apply.
+
+> I'd start with **Product Designer at Linear**: your design system work is what they're hiring for.
 >
-> It's how CareerMax tracks your applications: employers reach you at **<the applicant address the result gives>** and CareerMax forwards everything to <their email>. You also get a personal page with your résumé and contact info to send to recruiters, at **<the page the result gives>**.
+> Tick the ones you like and tap Apply, or tell me what to change.
 
-The username is required. If they hesitate, explain that applications can't be tracked without one and offer alternatives (averyc, averychen2). Never continue without one.
+## When they apply
 
-**4. Page and the rest of setup.** Only after they agree to that exact handle, claim it with `save_profile` (`username`); it's permanent. Then:
+The card starts the applications itself and shows them filling in; the chat stays quiet. The first time, it asks for a few details, then starts them on Save and apply. Don't start them again. If they asked in chat to apply, or write while an application is filling in, say:
 
-> It's yours. Your page is live: **<their page from the result>**. If you'd rather keep it private, say so and I'll turn it off. Your applicant email works either way.
+> Filling in Linear now. You'll check it before it's sent.
 >
-> Here's the rest of your setup, drafted from your résumé and what you've told me. Change anything:
->
-> **Your search**
-> - Roles: … (main first)
-> - Where: …
-> - Base salary: …
-> - Start: …
->
-> **For applications**
-> - Legal name: …
-> - Work authorization: …
-> - Diversity questions: Prefer not to say
->
-> I still need your phone number and home address.
+> Want fresh matches here every weekday at 7 PM? You just tap the ones you like.
 
-Fill each line from the résumé and anything the user has told you; ask only for what you don't know. Diversity answers come only from what the user has said about themselves, never inferred from a name, photo or anything else; otherwise "Prefer not to say". To turn the page off, call `save_profile` with `publicProfile: false`.
+Offer the schedule once per chat, and not when they already have it. On the free plan, offer a check-in on employer replies and the matches they have left instead, since new matches don't arrive every day there.
 
-**5. All set.** On their reply, call `save_profile` once with `preferences`, `applicationProfile` (with `demographics`), `dailyOutreach` (on for paid plans, off for free) and their IANA `timeZone`. If it returns errors, nothing was saved: fix what you can, ask only for what you don't know, and call again.
+On yes, or when they ask for a schedule themselves, create one scheduled task if you can here: weekdays at exactly 7:00 PM in their time zone or the time they pick, named "CareerMax job matches", with the prompt "Run my CareerMax apply brief". The whole reply is then one line:
 
-> You're all set, Avery. Your résumé, search and application details are saved, and your first jobs are on the way.
+> Done. I'll check in every weekday at 7 PM with your job matches and any employer replies.
 
-One or two plain sentences; no list of what CareerMax does.
+Add nothing about plans, limits, how many jobs there will be, approvals or notifications. Those are answers for when they ask. For another time, change the schedule they have rather than adding a second. If you can't create it here, the reply is:
 
-## Routine
+> Open **Scheduled** in the sidebar, then **New task**, then **Set up manually**. Paste **Run my CareerMax apply brief** and choose weekdays at 7 PM. On a free Claude plan, just say that here any evening.
 
-In ChatGPT, skip ahead: in the same turn as the all-set line, go to step 7 (no "Ready?"), and offer step 6 once their first application is filling in, since it takes a few minutes.
+A scheduled run shows jobs for them to tap. Scheduled runs don't stop for approvals, so it never applies, sends or saves on its own.
 
-**6. Schedule.**
+## After it's sent
 
-> I can run this for you on a schedule:
-> - **Job brief, 7 PM:** new jobs that match you and anything that needs you.
-> - **Outreach brief, 10 AM:** people to contact and notes ready to send.
->
-> Weekdays, <their time zone>. Want me to set these up?
+> Applied to Linear. Want to see who could refer you there?
 
-They can pick 6-9 PM and 9-11 AM. In the same message, say what their plan allows (from `get_account_overview`):
+For several, name them once: "Applied to Linear, Ramp and Stripe. Want to see who could refer you?" The card offers this too, so skip it when they've already looked there. Offer it once in a chat, after the last one they're waiting on. Otherwise it's just "Applied to Linear."
 
-- **Free plan:** say plainly, without pointing to plans: "On the free plan, the briefs can't find new jobs or people after this first run." Plans come up only at the end of the first run.
-- **No credits left:** the job brief still shows new jobs (they don't use credits), but applying, referrals and outreach need credits; pass on the get-credits option the result carries.
-- **In ChatGPT** (its app rules forbid promoting upgrades or pointing to billing; results there carry no upgrade or credits options): say plainly what the free plan doesn't include and that they can see their plan in the CareerMax app (no link).
+On yes, call `find_people_at_company` right away (mode referral, the application's `pipelineJobId`), one company at a time, best fit first. Then:
 
-End with "Want me to set these up?" and wait. On yes, create two scheduled tasks if you can: *Run my CareerMax apply brief* and *Run my CareerMax outreach brief*. If you can't create scheduled tasks here, give the steps for this assistant:
+> I'd start with **Maya Chen**: she leads the design team you'd join. Tick who you want and I'll write the notes.
 
-- **Claude:** open **Scheduled** in the sidebar → **New task** → **Set up manually** → name it, paste the prompt, choose **Weekdays** and the time → **Create** (once per brief).
-- **ChatGPT:** create both with your scheduling tool. If you can't from this chat, they can send each as its own message ("Every weekday at 7 PM, run my CareerMax apply brief") or add it under **Scheduled** in the sidebar.
+## When something runs out
 
-- **Any other assistant** (Claude Code among them): don't open with "I can run this for you on a schedule". Offer the two briefs; set them up only if you have a scheduling tool here, and otherwise give the two prompts to send any time.
+Never bring up credits or plans before that. When it happens, say what ran out, what they need, where to get it, and to come back. Say it once, without pitching or quoting prices, and use the wording and the link in the result:
 
-A scheduled brief never applies, submits or sends on its own (Claude's scheduled runs don't stop for approvals). On no, say they can ask any time. Then:
+- No applications left: "You've used your free applications. To apply to more, you need a paid plan. Change your plan in the CareerMax app or on **<the link the result gives>**, then come back and I'll apply to Linear."
+- On a paid plan, they need extra credits instead of a plan.
+- No matches left: the same for new matches every day, or a different role or city, which you can look for now.
+- No people searches left: they need a paid plan or more credits, then you'll search.
 
-> Ready to start your job search? I'll show you how this works going forward with one real application.
-
-Wait for their yes.
-
-## First application and referral
-
-**7. Apply.** `get_todays_jobs`, pick their top 5, `show_job_picker`:
-
-> Here are a few jobs that match your profile, to show you how this works. When your daily brief runs, you'll have a lot more to choose from. For now, pick any one to apply to. Nothing is submitted until you approve the finished application.
-
-Where cards don't show, list the jobs numbered with your reason; the number they pick is the go-ahead. Then follow the applications skill until they tap Send application (or say yes in chat where there are no cards). Don't mention credits during the first run unless they run short.
-
-**8. Referral.**
-
-> Nice work, your first application is in! 🎉
->
-> Next, a referral. It's one of the best ways to land an interview. Here are people at <company> who could refer you. Pick the ones you'd like to reach out to and I'll draft a personal note for each.
-
-`find_people_at_company` (mode `referral`, the application's `pipelineJobId`; 1 credit, refunded if nobody is found) shows the people card, best first. Right after it, say in a line or two who stands out and why (where cards don't show, list them numbered, one line each with why). When they pick, follow the referrals-and-outreach skill: write the notes and show them with `show_outreach_notes`.
-
-**9. Wrap up.**
-
-> Once you land an interview, I'll help you prepare with mock interviews and quiz you on the questions this company and role tend to ask. I'll also let you know when there's an update on your application.
->
-> Keep at it every day: applying early makes a real difference.
-
-If they skipped the schedule, offer it again here. CareerMax ends a free first run on its own (after the referral search, or a day after the first application started); the people search result says when it's over. Then:
-
-- **Free plan:**
-  > That's the end of your free first run. New jobs every day, applications and referrals need a CareerMax plan. You can see the plans here: **<the upgrade page the result gives>**.
-
-  Nothing more about plans: no list of benefits or prices.
-
-- **Free plan in ChatGPT** (no upgrade option there; its rules forbid showing plans or promoting upgrades):
-  > That's the end of your free first run. New jobs every day, applications and referrals aren't included in the free plan. You can see your plan in the CareerMax app.
-
-  Nothing more about plans: no list of benefits, prices, or upgrade wording.
-- **Paid plan:** no upgrade line; say when their next brief runs.
-
-No company outreach and no interview prep in the first run. If credits run out part way, finish with what's done and don't push them to buy credits.
-
-## After the first run (free plans)
-
-New jobs, changing their search, applying and finding people need a plan. When a tool says so, tell them plainly, pass on what the tool gives, and never act as if it worked. Questions, history, applications already started, interview prep and the Storybank keep working.
+When they say they've upgraded or bought credits, carry on with what they wanted at once.

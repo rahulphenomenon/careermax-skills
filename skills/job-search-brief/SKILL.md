@@ -7,7 +7,7 @@ compatibility: Requires the CareerMax MCP server connected with the user's Caree
 
 # Job search brief
 
-If the user asks to **set up** or schedule the briefs ("set up my daily briefs", "run this every day") rather than run one now, don't run a brief: offer the schedule as in the get-started skill (times, what their plan allows, "Want me to set these up?", then the scheduled tasks or the steps to create them).
+If the user asks to **set up** or schedule the briefs ("set up my daily briefs", "run this every day") rather than run one now, don't run a brief: they've already said yes, so create the schedule and confirm it in one line, as in the get-started skill.
 
 The user should be able to decide what to apply to in under two minutes, usually on their phone.
 
@@ -30,7 +30,7 @@ Always start with `get_account_overview`. If setup is missing, switch to the get
    - `reason`: under 15 words, the specific tie to something real ("Your Stripe ledger work maps to their payments team"). No generic praise.
    - `concern`: only for a real gap.
 3. `show_job_picker` with those 5 in your order. The card shows them, lists every other queued job under **View all**, and has **Find more jobs**.
-4. One headline and the top three in a sentence each: "14 new jobs today; 3 stand out." Then "Tick the ones you want and tap Apply, or open View all for the rest."
+4. The reply is two lines, after a line about new employer emails if there are any (Needs you, below), and nothing else: "I'd start with **Senior Product Manager at Ramp**: you've already launched a card product." and "Tick the ones you like and tap Apply, or tell me what to change."
 
 When they ask for more ("more jobs", "anything else?"), call `find_more_jobs`, then `show_job_picker` with your top picks among the new ones. Relay its message as is when it adds nothing (daily limit, caught up, free plan).
 
@@ -38,11 +38,13 @@ When they ask for more ("more jobs", "anything else?"), call `find_more_jobs`, t
 
 ## Needs you
 
-If the `applications` count under `needsYou` is above 0, call `get_job_applications` and give each one a line (job, what's needed). Unread employer emails go in Inbox below, or here in the full brief.
+The picker card already shows how many applications wait on them, so don't repeat it or look them up. If there are unread employer emails, one line comes before the two lines about the jobs: "**Ramp** wrote back about your application. Want to see it?" (with several, "3 employers wrote back. Want to see them?"). Read them with `get_employer_emails` first, to name the right one.
+
+**No cards here?** Call `get_job_applications` when the `applications` count under `needsYou` is above 0, and give each one a line (job, what's needed).
 
 ## Referrals (apply brief)
 
-For applications submitted since the last brief, offer referral notes: find people with `find_people_at_company` (mode referral; 1 credit each, refunded when nobody is found; ask before running more than one), which shows them in a card. Draft notes for the people they pick with `show_outreach_notes`. Never send on a scheduled run.
+For applications submitted since the last brief, offer referral notes: find people with `find_people_at_company` (mode referral; ask before running more than one), which shows them in a card. Draft notes for the people they pick with `show_outreach_notes`. Never send on a scheduled run.
 
 ## Outreach (outreach brief and full brief, when it's on)
 
@@ -70,7 +72,7 @@ From `get_job_applications`, applications submitted 7 or more days ago with no e
 
 ## Scheduled runs
 
-Nobody may be reading yet. Do the same steps, keep it scannable, end with the picker (apply brief) or the companies and drafts (outreach brief), and don't ask questions that need an answer now. Never send anything on a scheduled run. Daily outreach was approved when the user turned it on.
+Nobody may be reading yet. Do the same steps, keep it scannable, end with the picker (apply brief) or the companies and drafts (outreach brief), and don't ask questions that need an answer now. Never send, submit or save anything (profile, résumé, stories, learned facts) on a scheduled run. Daily outreach was approved when the user turned it on.
 
 ## Style
 
